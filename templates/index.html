@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="hero-box">
+    <h1>Selamat Datang! 👋</h1>
+    <p>Sistem Pendukung Keputusan rekomendasi tempat PKL terbaik untuk siswa SMK di Kota Malang menggunakan metode SAW dan Machine Learning.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="label">Total Tempat PKL</div>
+        <div class="value">{{ total_pkl }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Metode SPK</div>
+        <div class="value" style="font-size:20px;margin-top:8px;">SAW</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Model ML</div>
+        <div class="value" style="font-size:20px;margin-top:8px;">KNN</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Total Kriteria</div>
+        <div class="value">3</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+    <div class="card">
+        <div class="card-title">⚡ Akses Cepat</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="{{ url_for('tempat_pkl') }}" class="btn btn-primary">➕ Tambah Tempat PKL</a>
+            <a href="{{ url_for('hasil') }}" class="btn btn-secondary">🏆 Lihat Ranking SAW</a>
+            <a href="{{ url_for('prediksi_pkl') }}" class="btn btn-secondary">🤖 Prediksi ML</a>
+            <a href="{{ url_for('evaluasi') }}" class="btn btn-secondary">📈 Lihat Evaluasi</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📌 Bobot Kriteria SAW</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Kriteria</th>
+                    <th>Bobot</th>
+                    <th>Tipe</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Jarak</td>
+                    <td><span class="score">20%</span></td>
+                    <td><span class="badge badge-yellow">Cost</span></td>
+                </tr>
+                <tr>
+                    <td>Fasilitas</td>
+                    <td><span class="score">30%</span></td>
+                    <td><span class="badge badge-green">Benefit</span></td>
+                </tr>
+                <tr>
+                    <td>Reputasi</td>
+                    <td><span class="score">50%</span></td>
+                    <td><span class="badge badge-green">Benefit</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

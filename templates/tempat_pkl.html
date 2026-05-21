@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Tambah Tempat PKL{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>➕ Tambah Tempat PKL</h1>
+    <p>Masukkan data tempat PKL baru ke dalam sistem</p>
+</div>
+
+<div class="card" style="max-width:700px;">
+    <form method="POST">
+        <div class="form-grid">
+
+            <div class="form-group full">
+                <label>Nama Tempat PKL</label>
+                <input type="text" name="nama_pkl" placeholder="Contoh: PT Telkom Indonesia Malang" required>
+            </div>
+
+            <div class="form-group">
+                <label>Jurusan</label>
+                <select name="jurusan" required>
+                    <option value="">-- Pilih Jurusan --</option>
+                    <option value="Teknik Komputer dan Jaringan">Teknik Komputer dan Jaringan</option>
+                    <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+                    <option value="Teknik Sepeda Motor">Teknik Sepeda Motor</option>
+                    <option value="Keperawatan">Keperawatan</option>
+                    <option value="Farmasi">Farmasi</option>
+                    <option value="Perhotelan">Perhotelan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Lokasi PKL</label>
+                <input type="text" name="lokasi_pkl" placeholder="Contoh: Jl. Ijen No.15, Malang" required>
+            </div>
+
+            <div class="form-group">
+                <label>Jarak</label>
+                <select name="jarak" required>
+                    <option value="Dekat">Dekat</option>
+                    <option value="Sedang">Sedang</option>
+                    <option value="Jauh">Jauh</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fasilitas</label>
+                <select name="fasilitas" required>
+                    <option value="Lengkap">Lengkap</option>
+                    <option value="Cukup">Cukup</option>
+                    <option value="Kurang">Kurang</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Reputasi</label>
+                <select name="reputasi" required>
+                    <option value="Sangat Baik">Sangat Baik</option>
+                    <option value="Baik">Baik</option>
+                    <option value="Cukup">Cukup</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px;">
+            <button type="submit" class="btn btn-primary">💾 Simpan Data</button>
+            <a href="{{ url_for('list_tempat_pkl') }}" class="btn btn-secondary">Batal</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

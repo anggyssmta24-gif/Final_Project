@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SPK PKL{% endblock %} — SPK PKL Malang</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- ── SIDEBAR ── -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <h2>🎓 SPK PKL</h2>
+            <span>Kota Malang</span>
+        </div>
+
+        <span class="nav-label">Menu Utama</span>
+        <a href="{{ url_for('home') }}"
+           class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+            <span class="icon">🏠</span> Dashboard
+        </a>
+
+        <span class="nav-label">Data</span>
+        <a href="{{ url_for('list_tempat_pkl') }}"
+           class="nav-link {% if request.endpoint in ['list_tempat_pkl','edit_tempat_pkl'] %}active{% endif %}">
+            <span class="icon">📋</span> Daftar PKL
+        </a>
+        <a href="{{ url_for('tempat_pkl') }}"
+           class="nav-link {% if request.endpoint == 'tempat_pkl' %}active{% endif %}">
+            <span class="icon">➕</span> Tambah PKL
+        </a>
+
+        <span class="nav-label">Sistem</span>
+        <a href="{{ url_for('kriteria') }}"
+           class="nav-link {% if request.endpoint == 'kriteria' %}active{% endif %}">
+            <span class="icon">⚖️</span> Kriteria
+        </a>
+        <a href="{{ url_for('penilaian') }}"
+           class="nav-link {% if request.endpoint == 'penilaian' %}active{% endif %}">
+            <span class="icon">📊</span> Penilaian
+        </a>
+        <a href="{{ url_for('hasil') }}"
+           class="nav-link {% if request.endpoint == 'hasil' %}active{% endif %}">
+            <span class="icon">🏆</span> Ranking SAW
+        </a>
+
+        <span class="nav-label">Machine Learning</span>
+        <a href="{{ url_for('prediksi_pkl') }}"
+           class="nav-link {% if request.endpoint == 'prediksi_pkl' %}active{% endif %}">
+            <span class="icon">🤖</span> Prediksi ML
+        </a>
+        <a href="{{ url_for('evaluasi') }}"
+           class="nav-link {% if request.endpoint == 'evaluasi' %}active{% endif %}">
+            <span class="icon">📈</span> Evaluasi
+        </a>
+    </nav>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

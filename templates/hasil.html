@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Ranking SAW{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>🏆 Ranking Tempat PKL</h1>
+    <p>Hasil perhitungan metode SAW — diurutkan dari nilai tertinggi</p>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Nama Tempat PKL</th>
+                    <th>Jurusan</th>
+                    <th>Lokasi</th>
+                    <th>Jarak</th>
+                    <th>Fasilitas</th>
+                    <th>Reputasi</th>
+                    <th>Nilai SAW</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in hasil %}
+                <tr>
+                    <td>
+                        {% if loop.index == 1 %}
+                            <span class="rank-badge gold">1</span>
+                        {% elif loop.index == 2 %}
+                            <span class="rank-badge silver">2</span>
+                        {% elif loop.index == 3 %}
+                            <span class="rank-badge bronze">3</span>
+                        {% else %}
+                            <span class="rank-badge">{{ loop.index }}</span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ item.nama_pkl }}</strong></td>
+                    <td><span class="badge badge-purple">{{ item.jurusan }}</span></td>
+                    <td>{{ item.lokasi }}</td>
+                    <td>
+                        {% if item.jarak == 'Dekat' %}
+                            <span class="badge badge-green">{{ item.jarak }}</span>
+                        {% elif item.jarak == 'Sedang' %}
+                            <span class="badge badge-yellow">{{ item.jarak }}</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ item.jarak }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.fasilitas == 'Lengkap' %}
+                            <span class="badge badge-green">{{ item.fasilitas }}</span>
+                        {% elif item.fasilitas == 'Cukup' %}
+                            <span class="badge badge-yellow">{{ item.fasilitas }}</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ item.fasilitas }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.reputasi == 'Sangat Baik' %}
+                            <span class="badge badge-green">{{ item.reputasi }}</span>
+                        {% elif item.reputasi == 'Baik' %}
+                            <span class="badge badge-yellow">{{ item.reputasi }}</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ item.reputasi }}</span>
+                        {% endif %}
+                    </td>
+                    <td><span class="score">{{ item.nilai }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

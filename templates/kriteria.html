@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Data Kriteria{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>⚖️ Data Kriteria</h1>
+    <p>Bobot dan tipe kriteria yang digunakan dalam metode SAW</p>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Kriteria</th>
+                    <th>Bobot</th>
+                    <th>Tipe</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in kriteria %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td><strong>{{ item[1] }}</strong></td>
+                    <td><span class="score">{{ item[2] }}</span></td>
+                    <td>
+                        {% if item[3] == 'benefit' %}
+                            <span class="badge badge-green">Benefit</span>
+                        {% else %}
+                            <span class="badge badge-yellow">Cost</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-size:13px;color:var(--gray-400);">
+                        {% if item[3] == 'benefit' %}
+                            Semakin tinggi nilainya semakin baik
+                        {% else %}
+                            Semakin rendah nilainya semakin baik
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

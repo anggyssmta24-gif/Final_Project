@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Evaluasi Sistem{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>📈 Evaluasi Sistem</h1>
+    <p>Statistik dan distribusi data tempat PKL</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="label">Total Tempat PKL</div>
+        <div class="value">{{ total_pkl }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Akurasi Metode</div>
+        <div class="value" style="font-size:22px;margin-top:6px;">SAW + KNN</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+
+    <!-- Distribusi Jarak -->
+    <div class="card">
+        <div class="card-title">📍 Distribusi Jarak</div>
+        <ul class="dist-list">
+            {% for item in data_jarak %}
+            <li class="dist-item">
+                <span style="font-size:13px;font-weight:600;min-width:80px;">{{ item[0] }}</span>
+                <div class="dist-bar-wrap">
+                    <div class="dist-bar" style="width:{{ (item[1] / total_pkl * 100)|int }}%"></div>
+                </div>
+                <span class="dist-count">{{ item[1] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Distribusi Fasilitas -->
+    <div class="card">
+        <div class="card-title">🏢 Distribusi Fasilitas</div>
+        <ul class="dist-list">
+            {% for item in data_fasilitas %}
+            <li class="dist-item">
+                <span style="font-size:13px;font-weight:600;min-width:80px;">{{ item[0] }}</span>
+                <div class="dist-bar-wrap">
+                    <div class="dist-bar" style="width:{{ (item[1] / total_pkl * 100)|int }}%"></div>
+                </div>
+                <span class="dist-count">{{ item[1] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Distribusi Reputasi -->
+    <div class="card">
+        <div class="card-title">⭐ Distribusi Reputasi</div>
+        <ul class="dist-list">
+            {% for item in data_reputasi %}
+            <li class="dist-item">
+                <span style="font-size:13px;font-weight:600;min-width:90px;">{{ item[0] }}</span>
+                <div class="dist-bar-wrap">
+                    <div class="dist-bar" style="width:{{ (item[1] / total_pkl * 100)|int }}%"></div>
+                </div>
+                <span class="dist-count">{{ item[1] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Distribusi Jurusan -->
+    <div class="card">
+        <div class="card-title">🎓 Distribusi Jurusan</div>
+        <ul class="dist-list">
+            {% for item in data_jurusan %}
+            <li class="dist-item">
+                <span style="font-size:12px;font-weight:600;min-width:120px;">{{ item[0] }}</span>
+                <div class="dist-bar-wrap">
+                    <div class="dist-bar" style="width:{{ (item[1] / total_pkl * 100)|int }}%"></div>
+                </div>
+                <span class="dist-count">{{ item[1] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title">✅ Keterangan Sistem</div>
+    <table>
+        <thead>
+            <tr><th>Aspek</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Metode Ranking</td><td>Simple Additive Weighting (SAW)</td></tr>
+            <tr><td>Metode Prediksi</td><td>K-Nearest Neighbor (KNN)</td></tr>
+            <tr><td>Bobot Jarak</td><td>20% (Cost — semakin dekat semakin baik)</td></tr>
+            <tr><td>Bobot Fasilitas</td><td>30% (Benefit — semakin lengkap semakin baik)</td></tr>
+            <tr><td>Bobot Reputasi</td><td>50% (Benefit — semakin baik semakin tinggi)</td></tr>
+            <tr><td>Konsistensi</td><td>Hasil tetap sama jika data tidak berubah</td></tr>
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

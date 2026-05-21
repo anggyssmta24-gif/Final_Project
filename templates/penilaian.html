@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Data Penilaian{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>📊 Data Penilaian</h1>
+    <p>Tabel konversi nilai untuk setiap kriteria</p>
+</div>
+
+<div class="card">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Kriteria</th>
+                    <th>Keterangan</th>
+                    <th>Nilai</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in penilaian %}
+                <tr>
+                    <td><strong>{{ item.kriteria }}</strong></td>
+                    <td>{{ item.keterangan }}</td>
+                    <td>
+                        {% if item.nilai == 3 %}
+                            <span class="badge badge-green">{{ item.nilai }} — Terbaik</span>
+                        {% elif item.nilai == 2 %}
+                            <span class="badge badge-yellow">{{ item.nilai }} — Sedang</span>
+                        {% else %}
+                            <span class="badge badge-red">{{ item.nilai }} — Kurang</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
